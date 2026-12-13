@@ -129,13 +129,13 @@ V.juegos = main => {
     const deal = () => {
       const set = pick.slice(round * 6, round * 6 + 6); left = set.length; sel = null;
       rEl.textContent = (round + 1) + '/' + R;
-      const L = shuffle(set.map((x, k) => ({ k, t: x.de, side: 'de' }))), R = shuffle(set.map((x, k) => ({ k, t: x.es, side: 'es' })));
-      cols.innerHTML = `<div class="mcol">${L.map(x => `<button class="mbtn de" data-k="${x.k}" data-s="de">${esc(x.t)}</button>`).join('')}</div><div class="mcol">${R.map(x => `<button class="mbtn" data-k="${x.k}" data-s="es">${esc(x.t)}</button>`).join('')}</div>`;
+      const colDe = shuffle(set.map((x, k) => ({ k, t: x.de }))), colEs = shuffle(set.map((x, k) => ({ k, t: x.es })));
+      cols.innerHTML = `<div class="mcol">${colDe.map(x => `<button class="mbtn de" data-k="${x.k}" data-s="de">${esc(x.t)}</button>`).join('')}</div><div class="mcol">${colEs.map(x => `<button class="mbtn" data-k="${x.k}" data-s="es">${esc(x.t)}</button>`).join('')}</div>`;
       cols.querySelectorAll('.mbtn').forEach(b => b.classList.add('pop'));
       cols.querySelectorAll('.mbtn').forEach(b => b.onclick = () => tap(b));
     };
     const tap = b => {
-      if (b.classList.contains('gone') || done) return;
+      if (b.classList.contains('gone') || b.classList.contains('good') || done) return;
       if (!sel || sel.dataset.s === b.dataset.s) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); GM.fx.flip(); return; }
       const a = sel; sel = null; a.classList.remove('sel');
       if (a.dataset.k === b.dataset.k) {
